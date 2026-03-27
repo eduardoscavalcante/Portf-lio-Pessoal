@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduardo Serpa | Dev Lab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #050507;
+            --accent-purple: #8257e5;
+            --accent-glow: rgba(130, 87, 229, 0.3);
+            --text-main: #e1e1e6;
+            --text-dim: #8d8d99;
+            --grid-color: rgba(130, 87, 229, 0.05);
+            --card-bg: rgba(255, 255, 255, 0.02);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: var(--text-main);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Scanline Effect */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            z-index: 20;
+            position: relative;
+        }
+
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-weight: bold;
+            letter-spacing: -1px;
+            color: var(--accent-purple);
+        }
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+            height: 75vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .tag {
+            font-family: 'Space Mono', monospace;
+            background: rgba(130, 87, 229, 0.1);
+            color: var(--accent-purple);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            border: 1px solid var(--accent-purple);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .name {
+            font-size: clamp(3rem, 8vw, 5rem);
+            line-height: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .name span {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--text-main);
+            opacity: 0.7;
+        }
+
+        .stack {
+            font-family: 'Space Mono', monospace;
+            color: var(--text-dim);
+            font-size: 1rem;
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            text-decoration: none;
+            font-family: 'Space Mono', monospace;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .btn-primary {
+            background: var(--accent-purple);
+            color: white;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 40px var(--accent-purple);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 400px;
+            height: 400px;
+        }
+
+        .rotating-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1px dashed var(--accent-purple);
+            animation: rotate 25s linear infinite;
+            z-index: 1;
+        }
+
+        .profile-wrapper {
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #121214;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            border: 4px solid var(--bg-dark);
+        }
+
+        .profile-wrapper img {
+            width: 105%;
+            height: auto;
+            filter: grayscale(30%);
+            display: block;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .skills-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 25px 0;
+            background: rgba(130, 87, 229, 0.02);
+            border-top: 1px solid rgba(130, 87, 229, 0.1);
+            border-bottom: 1px solid rgba(130, 87, 229, 0.1);
+            overflow: hidden;
+            position: relative;
+            z-index: 5;
+            backdrop-filter: blur(10px);
+        }
+
+        .skills-label {
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            display: flex; align-items: center;
+            background: var(--bg-dark);
+            padding: 0 30px 0 8%;
+            z-index: 10;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-purple);
+            font-weight: bold;
+            letter-spacing: 2px;
+            box-shadow: 20px 0 30px var(--bg-dark);
+        }
+
+        .marquee-wrapper {
+            display: flex;
+            width: fit-content;
+            animation: scroll-infinite 30s linear infinite;
+        }
+
+        .marquee-group {
+            display: flex;
+            gap: 60px;
+            padding-right: 60px;
+            align-items: center;
+        }
+
+        .skill-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            white-space: nowrap;
+            transition: 0.3s;
+            cursor: crosshair;
+        }
+
+        .skill-tag:hover {
+            color: var(--text-white);
+            text-shadow: 0 0 15px var(--accent-purple);
+        }
+
+        .skill-tag::before { content: "[ "; color: var(--accent-purple); }
+        .skill-tag::after { content: " ]"; color: var(--accent-purple); }
+
+        @keyframes scroll-infinite {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- INDEX SECTION --- */
+        .index-section {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            padding: 100px 8%;
+            gap: 60px;
+            position: relative;
+            min-height: 800px;
+        }
+
+        .index-sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .index-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: -2px;
+        }
+
+        .index-subtitle {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .filter-group {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 30px;
+        }
+
+        .filter-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent-purple);
+            display: block;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .filter-btn {
+            display: flex;
+            align-items: center;
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            text-align: left;
+        }
+
+        .filter-btn span {
+            font-size: 0.6rem;
+            margin-right: 12px;
+            opacity: 0.4;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            color: var(--text-main);
+            transform: translateX(8px);
+        }
+
+        .filter-btn.active {
+            color: var(--accent-purple);
+        }
+
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .project-card {
+            background: var(--bg-dark);
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 200px 1fr auto;
+            align-items: center;
+            gap: 40px;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+
+        .project-card:hover {
+            background: rgba(130, 87, 229, 0.03);
+        }
+
+        .project-card::after {
+            content: "";
+            position: absolute;
+            left: 0; top: 0; height: 100%; width: 2px;
+            background: var(--accent-purple);
+            transform: scaleY(0);
+            transition: 0.3s;
+        }
+
+        .project-card:hover::after { transform: scaleY(1); }
+
+        .p-media {
+            width: 200px;
+            height: 120px;
+            background: #121214;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .p-media img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: opacity 0.4s ease;
+        }
+
+        .p-img-gif { opacity: 0; }
+        .project-card:hover .p-img-gif { opacity: 1; }
+        .project-card:hover .p-img-static { opacity: 0; }
+
+        .p-year { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--accent-purple); margin-bottom: 5px; display: block;}
+        .p-title { font-size: 1.6rem; font-weight: 500; margin-bottom: 6px; }
+        .p-desc { color: var(--text-dim); font-size: 0.9rem; max-width: 500px; margin-bottom: 15px;}
+        .p-tags { display: flex; gap: 8px; }
+        .p-tag { font-family: 'Space Mono', monospace; font-size: 0.6rem; border: 1px solid rgba(255, 255, 255, 0.1); padding: 3px 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.03); color: var(--text-dim); }
+
+        .p-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 120px;
+        }
+
+        .p-btn {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            padding: 8px 16px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            transition: 0.3s;
+            background: rgba(255, 255, 255, 0.02);
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .p-btn:hover {
+            border-color: var(--accent-purple);
+            background: var(--accent-purple);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        @media (max-width: 900px) {
+            .index-section { grid-template-columns: 1fr; padding: 60px 8%; }
+            .index-sidebar { position: static; }
+            .project-card { grid-template-columns: 1fr; gap: 20px; padding: 30px; }
+            .p-media { width: 100%; height: 180px; }
+            .p-actions { flex-direction: row; flex-wrap: wrap; }
+            .p-btn { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">EDU_SERPA_SYSTEM [V1.0]</div>
+        <div class="menu-icon" style="color: var(--accent-purple); cursor: pointer; font-family: 'Space Mono'; font-size: 0.8rem;">// MENU</div>
+    </header>
+
+    <main class="hero">
+        <div class="hero-content">
+            <span class="tag">// SISTEMA OPERACIONAL ATIVO</span>
+            <h1 class="name">EDUARDO<br><span>SERPA</span></h1>
+            <p class="stack">_FULLSTACK_DEV.EXE | DATA_SCIENCE_RESOURCES | REACT_UI</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary">Inicializar CV</a>
+                <a href="#" class="btn" style="border: 1px solid var(--text-dim); color: var(--text-main);">Contato</a>
+            </div>
+        </div>
+
+        <div class="hero-image" id="hero-image-container">
+            <div class="rotating-border"></div>
+            <div class="profile-wrapper">
+                <img src="img/du.png" alt="Eduardo">
+            </div>
+        </div>
+    </main>
+
+    <section class="skills-bar" id="skills-section">
+        <div class="skills-label">TECH_STACK</div>
+        <div class="marquee-wrapper">
+            <div class="marquee-group">
+                <span class="skill-tag">react.js</span><span class="skill-tag">javascript</span><span class="skill-tag">typescript</span><span class="skill-tag">python.py</span><span class="skill-tag">gsap.anim</span><span class="skill-tag">pandas.lib</span><span class="skill-tag">sql.db</span><span class="skill-tag">c++</span>
+            </div>
+            <div class="marquee-group">
+                <span class="skill-tag">react.js</span><span class="skill-tag">javascript</span><span class="skill-tag">typescript</span><span class="skill-tag">python.py</span><span class="skill-tag">gsap.anim</span><span class="skill-tag">pandas.lib</span><span class="skill-tag">sql.db</span><span class="skill-tag">c++</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="index-section">
+        <aside class="index-sidebar">
+            <h2 class="index-title">Index.</h2>
+            <p class="index-subtitle">Projetos selecionados desenvolvidos na UFAL e em ambiente profissional.</p>
+            <div class="filter-group">
+                <span class="filter-label">FILTRAR_POR:</span>
+                <button class="filter-btn active" data-filter="all"><span>/00</span> TODOS_PROJETOS</button>
+                <button class="filter-btn" data-filter="web"><span>/01</span> WEB_DEVELOPMENT</button>
+                <button class="filter-btn" data-filter="data"><span>/02</span> DATA_SCIENCE</button>
+                <button class="filter-btn" data-filter="ui"><span>/03</span> UI_EXPERIMENTS</button>
+            </div>
+        </aside>
+
+        <div class="project-list">
+            <div class="project-card" data-category="web">
+                <div class="p-media">
+                    <img src="img/aly-porfolio.png" class="p-img-static" alt="">
+                    <img src="img/demo1.gif" class="p-img-gif" alt="">
+                </div>
+                <div class="p-info">
+                    <span class="p-year">/2026</span>
+                    <h3 class="p-title">Portfólio Digital</h3>
+                    <p class="p-desc">Site realizado para servir de portfólio interativo para profissional de Marketing.</p>
+                    <div class="p-tags"><span class="p-tag">HTML</span><span class="p-tag">CSS</span><span class="p-tag">JS</span><span class="p-tag">GSAP</span></div>
+                </div>
+                <div class="p-actions">
+                    <a href="https://alyssonrhomeo.netlify.app" class="p-btn">Live</a>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="web">
+                <div class="p-media">
+                    <img src="img/cultivando-mentes-saudáveis.png" class="p-img-static" alt="">
+                    <img src="img/demo2.gif" class="p-img-gif" alt="">
+                </div>
+                <div class="p-info">
+                    <span class="p-year">/2026</span>
+                    <h3 class="p-title">Cultivando Mentes Saudáveis</h3>
+                    <p class="p-desc">Blog institucional feito para projeto de psicólogas. Site em progresso.</p>
+                    <div class="p-tags"><span class="p-tag">HTML</span><span class="p-tag">CSS</span><span class="p-tag">JS</span><span class="p-tag">WORDPRESS</span></div>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="web">
+                <div class="p-media">
+                    <img src="img/marina-basile.png" class="p-img-static" alt="">
+                    <img src="img/demo2.gif" class="p-img-gif" alt="">
+                </div>
+                <div class="p-info">
+                    <span class="p-year">/2025</span>
+                    <h3 class="p-title">Marina Basile Advocacia Especializada</h3>
+                    <p class="p-desc">Site institucional realizado em estágio para a empresa de advocacia médica Maria Basile Advocacia Especializada. Feito inicialmente em Wordpress e recriado posteriormente como modelo em código.</p>
+                    <div class="p-tags"><span class="p-tag">HTML</span><span class="p-tag">CSS</span><span class="p-tag">JS</span><span class="p-tag">WORDPRESS</span></div>
+                </div>
+                <div class="p-actions">
+                    <a href="https://marinabasile.com.br" class="p-btn">Live</a>
+                    <a href="#" class="p-btn">Modelo</a>
+                    <a href="#" class="p-btn">Code</a>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="web">
+                <div class="p-media">
+                    <img src="img/links-negocios.png" class="p-img-static" alt="">
+                    <img src="img/demo3.gif" class="p-img-gif" alt="">
+                </div>
+                <div class="p-info">
+                    <span class="p-year">/2025</span>
+                    <h3 class="p-title">Links Negócios - Hub Comercial</h3>
+                    <p class="p-desc">Plataforma institucional feita como hub de empresa, realizada durante estágio. Feita com mecanismos JS em Wordpress.</p>
+                    <div class="p-tags"><span class="p-tag">HTML</span><span class="p-tag">CSS</span><span class="p-tag">JS</span><span class="p-tag">WORDPRESS</span></div>
+                </div>
+                <div class="p-actions">
+                    <a href="#" class="p-btn">Live</a>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="web">
+                <div class="p-media">
+                    <img src="img/brasil-italia.png" class="p-img-static" alt="">
+                    <img src="img/demo3.gif" class="p-img-gif" alt="">
+                </div>
+                <div class="p-info">
+                    <span class="p-year">/2025</span>
+                    <h3 class="p-title">Links Brasil-Itália</h3>
+                    <p class="p-desc">Plataforma institucional feita para a Links Brasil-Itália que conecta brasileiros ao mercado imobiliário italiano. Feita com mecanismos JS em Wordpress. Realizada durante estágio.</p>
+                    <div class="p-tags"><span class="p-tag">HTML</span><span class="p-tag">CSS</span><span class="p-tag">JS</span><span class="p-tag">WORDPRESS</span></div>
+                </div>
+                <div class="p-actions">
+                    <a href="#" class="p-btn">Live</a>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="web">
+                <div class="p-media">
+                    <img src="img/links-solucoes.png" class="p-img-static" alt="">
+                    <img src="img/demo3.gif" class="p-img-gif" alt="">
+                </div>
+                <div class="p-info">
+                    <span class="p-year">/2025</span>
+                    <h3 class="p-title">Links Soluções</h3>
+                    <p class="p-desc">Plataforma institucional feita para a Links Soluções, empresa do Grupo MB Links. Feita com mecanismos JS em Wordpress. Realizada durante estágio.</p>
+                    <div class="p-tags"><span class="p-tag">HTML</span><span class="p-tag">CSS</span><span class="p-tag">JS</span><span class="p-tag">WORDPRESS</span></div>
+                </div>
+                <div class="p-actions">
+                    <a href="#" class="p-btn">Live</a>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="web">
+                <div class="p-media">
+                    <img src="img/links-medica.png" class="p-img-static" alt="">
+                    <img src="img/demo3.gif" class="p-img-gif" alt="">
+                </div>
+                <div class="p-info">
+                    <span class="p-year">/2025</span>
+                    <h3 class="p-title">Links Médica</h3>
+                    <p class="p-desc">Plataforma institucional para a Links Médica, empresa do Grupo MB Links. Feita com mecanismos JS em Wordpress. Realizado durante estágio.</p>
+                    <div class="p-tags"><span class="p-tag">HTML</span><span class="p-tag">CSS</span><span class="p-tag">JS</span><span class="p-tag">WORDPRESS</span></div>
+                </div>
+                <div class="p-actions">
+                    <a href="#" class="p-btn">Live</a>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="web">
+                <div class="p-media">
+                    <img src="img/emrm.png" class="p-img-static" alt="">
+                    <img src="img/demo3.gif" class="p-img-gif" alt="">
+                </div>
+                <div class="p-info">
+                    <span class="p-year">/2025</span>
+                    <h3 class="p-title">Landing Page - EMRM</h3>
+                    <p class="p-desc">Múltiplas Landing Pages feitas para imersões e vendas de cursos realizados pela Comunidade Somos Bens. Imersão Renda Médica e Estratégias para Maximizar a Renda Médica.</p>
+                    <div class="p-tags"><span class="p-tag">HTML</span><span class="p-tag">CSS</span><span class="p-tag">JS</span><span class="p-tag">WORDPRESS</span></div>
+                </div>
+                <div class="p-actions">
+                    <a href="#" class="p-btn">Live</a>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="ui">
+                <div class="p-media">
+                    <img src="img/somos-bens.png" class="p-img-static" alt="">
+                    <img src="img/somos-bens.png" class="p-img-gif" alt="">
+                </div>
+                <div class="p-info">
+                    <span class="p-year">/2025</span>
+                    <h3 class="p-title">Logo Bens - Basile Escola de Negócios e Saúde</h3>
+                    <p class="p-desc">Criada a logo para a Comunidade Somos Bens, do Grupo MB Links. Realizada durante estágio.</p>
+                    <div class="p-tags"><span class="p-tag">Adobe Illustrator</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animations
+        const tl = gsap.timeline();
+        tl.from(".hero-content > *", { y: 30, opacity: 0, duration: 0.8, stagger: 0.15, ease: "power4.out" })
+          .from("#hero-image-container", { scale: 0.8, opacity: 0, duration: 1.2, ease: "expo.out" }, "-=0.6")
+          .from("#skills-section", { opacity: 0, y: 20, duration: 1, ease: "power2.out" }, "-=0.4");
+
+        gsap.to("#hero-image-container", { y: 15, duration: 3, repeat: -1, yoyo: true, ease: "sine.inOut" });
+
+        // Filter Functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projects = document.querySelectorAll('.project-card');
+
+        function applyFilter(filter) {
+            projects.forEach(card => {
+                if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                    gsap.to(card, { display: 'grid', opacity: 1, x: 0, duration: 0.4 });
+                } else {
+                    gsap.to(card, { display: 'none', opacity: 0, x: -20, duration: 0.3 });
+                }
+            });
+        }
+
+        // Initialize with 'all'
+        applyFilter('all');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                applyFilter(btn.getAttribute('data-filter'));
+            });
+        });
+    </script>
+</body>
+</html>
